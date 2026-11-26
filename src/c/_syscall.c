@@ -47,23 +47,14 @@ long long __moddi3(long long a, long long b)
 	{
         long ret;
 
-        #if defined(x86)
-            register long syscall asm(__EAX__) = sys;
-            register long arg1 asm(__EBX__) = a1;
-            register long arg2 asm(__ECX__) = a2;
-            register long arg3 asm(__EDX__) = a3;
-            register long arg4 asm(__ESI__) = a4;
-            register long arg5 asm(__EDI__) = a5;
-            register long arg6 asm(__EBP__) = a6;
-            register long check asm(__EAX__);
-        #elif defined(__mips__)
-            register u32 v0 asm(_R2_) = sys;
-            register u32 r4 asm(_R4_) = a1;
-            register u32 r5 asm(_R5_) = a2;
-            register u32 r6 asm(_R6_) = a3;
-            register u32 r7 asm(_R7_) = a4;
-            register long check asm(_R0_);
-        #endif
+        register long syscall asm(__EAX__) = sys;
+        register long arg1 asm(__EBX__) = a1;
+        register long arg2 asm(__ECX__) = a2;
+        register long arg3 asm(__EDX__) = a3;
+        register long arg4 asm(__ESI__) = a4;
+        register long arg5 asm(__EDI__) = a5;
+        register long arg6 asm(__EBP__) = a6;
+        register long check asm(__EAX__);
 		asm(EXECUTE_SYSCALL);
     
         ret = check;
@@ -285,9 +276,15 @@ long long __moddi3(long long a, long long b)
 #elif defined(__arm__)
     long __sys_mmap(long arg1, long arg2, long arg3, long arg4, long arg5, long arg6)
     {
+<<<<<<< HEAD
     	register long sys asm(SYSCALL_REG) = _SYS_MMAP2;
         register long a6 asm("r5") = arg6;
         register long a5 asm("r4") = arg5;
+=======
+        register long a6 asm("r5") = arg6;
+        register long a5 asm("r4") = arg5;
+    	register long sys asm(SYSCALL_REG) = _SYS_MMAP2;
+>>>>>>> 573f61b (json parser test)
         // register long a4 asm("r3") = arg4;
         // register long a3 asm("r2") = arg3;
         // register long a2 asm("r1") = arg2;

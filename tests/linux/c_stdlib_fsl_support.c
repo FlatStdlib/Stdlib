@@ -1,13 +1,13 @@
 /*
-	clib+ and C-stdlib supported test script
+	fsl and C-stdlib supported test script
 
   2 entry point, 1 for each compiler support
 
-  // gcc test.c -o test -lfsl
+  // gcc tests/linux/c_stdlib_fsl_support.c -o cstdlib_fsl -lfsl
   - C       main()
 
-  // fsl test.c -o test
-  - clib+   entry()
+  // gcc tests/linux/c_stdlib_fsl_support.c -o cstdlib_fsl /usr/lib/loader.o -lfsl -nostdlib
+  - fsl   entry()
 */
 #include <stdio.h>
 #include <stdint.h>
@@ -64,7 +64,7 @@ int entry()
 }
 
 /* gcc - glibc support with FSL */
-#ifndef _STDINT_H
+#ifndef __GLIBC_INTERNAL_STARTING_HEADER_IMPLEMENTATION
     // The point of this is, just to ignore this entry point when using FSL
     // which compiles with -nostdlib and -nostdinc and uses FSL runtime
     #define printf println

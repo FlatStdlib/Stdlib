@@ -26,7 +26,7 @@ public fn set_heap_sz(int n)
 public fn set_heap_debug(void)
 { HEAP_DEBUG = 1; }
 
-public fn init_mem(void) {
+__attribute__((optimize("omit-frame-pointer"))) public fn init_mem(void) {
     long ret;
     #ifdef __i386__
 		register long syscall asm(__EAX__) = _SYS_MMAP_PGOFF;
@@ -42,14 +42,20 @@ public fn init_mem(void) {
     #elif defined(__x86_64__)
         #warning "Compiling for x86_64"
         ret = __sys_mmap(0, _HEAP_PAGE_, 0x1|0x2, 0x2|0x20, -1, 0);
-        if (ret <= 0)
-            fsl_panic("mmap failed!");
     #elif defined(__arm__)
         #warning "Compiling for arm"
         ret = __sys_mmap(0, _HEAP_PAGE_, 0x1|0x2, 0x2|0x20, -1, 0);
+<<<<<<< HEAD
         if (ret <= 0)
             fsl_panic("mmap failed!");
+=======
+    #elif defined(_MIPS_SIM)
+        ret = __sys_mmap(0, _HEAP_PAGE_, 0x1|0x2, 0x2|0x20, -1, 0);
+>>>>>>> 573f61b (json parser test)
     #endif
+    
+    if (ret <= 0)
+        fsl_panic("mmap failed!");
     
     #if defined(_WIN32) || defined(_WIN64)
         // #warning "Using Windows Stack-Based-Heap!"

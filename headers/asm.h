@@ -42,7 +42,13 @@ struct _timeval {
 	long __sys_mmap(long arg1, long arg2, long arg3, long arg4, long arg5, long arg6);
 	long __syscall_arm__(long a1, long a2, long a3, long sys);
 	__attribute__((naked)) void __syscall_arm_NR__(long a1, long a2, long a3, long sys);
+<<<<<<< HEAD
 #elif defined(_WIN32) || defined(_WIN64)
+=======
+#elif defined(_MIPS_SIM)
+	#include "architectures/mips.h"
+#elif defined(_WIN32) || defined(_WIN64) // Windows
+>>>>>>> 573f61b (json parser test)
 	#define NULL 	((void *)0)
 	#include "architectures/win64.h"
 #else

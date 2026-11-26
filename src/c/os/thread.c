@@ -2,6 +2,7 @@
 
 #define CLONE_SETTLS         0x00080000
 
+#ifdef __x86_64__
 long run_thread(void *fnc, void *arg)
 {
     void *stack = (void *)__sys_mmap(0, 65536, 0x1|0x2, 0x2|0x20, -1, 0);
@@ -23,3 +24,4 @@ long run_thread(void *fnc, void *arg)
 
     return ret;
 }
+#endif

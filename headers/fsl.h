@@ -348,6 +348,12 @@ int 	get_args(char* argv[]);
 	*/
 	public fn 			mem_cpy(any dest, any src, size_t size);
 
+	
+	/* Required for variable zero '= {0};' */
+	#if defined(__GNUC__) || defined(__TINYC__) || defined(__clang__) || defined(__arm__) || defined(_MIPS_SIM)
+		#define memset mem_set
+	#endif
+
 	/*
 		@DOC
 			@param p		Pointer to change
@@ -543,6 +549,7 @@ int 	get_args(char* argv[]);
 */
 #ifdef _FSL_MAP_H
 	typedef struct {
+		string branch;
 		string key;
 		ptr value;
 	} _field;
@@ -561,6 +568,7 @@ int 	get_args(char* argv[]);
 
 	public map_t 		init_map(void);
 	public bool 		map_append(map_t map, string key, string value);
+	public bool 		branch_map_append(map_t map, string branch, string key, string value);
 	public bool 		map_append_field(map_t map, field_t field);
 	public int 			find_key(map_t map, string key);
 	public fn 			field_destruct(field_t field);

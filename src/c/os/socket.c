@@ -59,7 +59,7 @@ public sock_t dial_tcp(string ip, int port)
     if(ret < 0)
         return NULL;
 
-    sock_t s = allocate(0, sizeof(sock_t));
+    sock_t s = allocate(0, sizeof(_sock_t));
     s->fd = fd;
     s->addr = addr;
     s->buff_len = 1024;
@@ -105,6 +105,12 @@ public sock_t dial_udp(string ip, int port)
     if(fd < 0)
         return NULL;
 
+    /* reuse address */
+    int reuse = 1;
+    int preuse = 1;
+    long cc = __syscall__(fd, SOL_SOCKET, SO_REUSEADDR, (long)&reuse, sizeof(reuse), 0, _SYS_SETSOCKOPT);
+    long rc = __syscall__(fd, SOL_SOCKET, SO_REUSEPORT, (long)&preuse, sizeof(preuse), 0, _SYS_SETSOCKOPT);
+
     _sockaddr_in addr;
     memzero(&addr, sizeof(addr));
     addr.sin_family = AF_INET;
@@ -115,7 +121,7 @@ public sock_t dial_udp(string ip, int port)
     if(ret < 0)
         return NULL;
 
-    sock_t s = allocate(0, sizeof(sock_t));
+    sock_t s = allocate(0, sizeof(_sock_t));
     s->fd = fd;
     s->addr = addr;
     s->buff_len = 1024;
@@ -149,11 +155,17 @@ public int create_socket(int family, int type, int protocol)
 
 public int sock_write(sock_t sock, string buffer)
 {
+    if(!sock || !buffer)
+        return -1;
+
 	return __syscall__(sock->fd, (long)buffer, str_len(buffer), -1, -1, -1, _SYS_WRITE);
 }
 
 public string sock_read(sock_t sock, string req)
 {
+    if(!sock)
+        return NULL;
+
     if(req && sock_write(sock, req) <= 0)
         return NULL;
 
@@ -174,6 +186,7 @@ public fn sock_close(sock_t sock)
 {
     if(sock->fd >= 0)
 	    __syscall__(sock->fd, -1, -1, -1, -1, -1, _SYS_CLOSE);
+
 	pfree(sock, 1);
 }
 
