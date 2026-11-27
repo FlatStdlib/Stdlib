@@ -54,12 +54,14 @@ public fn map_Destruct(map_t map)
 
 public map_t parse_json(string data, int len)
 {
+    if(!data || !len)
+        return NULL;
+        
+    if(!str_startswith(data, "{") || !str_endswith(data, "}"))
+        return NULL;
+
     map_t map = init_map();
     int line_c = 0, ulen = 0, idx = 0, in_q = false;
-
-    // println(data);
-    // if(!str_startswith(data, "{") || !str_endswith(data, "}"))
-    //     return 1;
 
     char key[100], value[100];
     char branch_path[400], branch[255];
