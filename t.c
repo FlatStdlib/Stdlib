@@ -146,7 +146,7 @@ int entry()
     init_mem();
 
     int len = 0;
-    string data = read_file("t.txt", &len);
+    string data = read_file("t.json", &len);
     if(!data)
         return 1;
 

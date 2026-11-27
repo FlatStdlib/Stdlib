@@ -24,15 +24,9 @@ OBJ_PATH = $(BUILD)
 # Compilation flags and files
 FLAGS = -c -nostdlib -nostdinc -ffreestanding -static ${DEBUG}
 LDFLAGS = --gc-sections
-<<<<<<< HEAD
-AR_APP = "ar"
-LINKER = "ld"
-FGCC_FLAGS = -c -nostdlib -ffunction-sections -fdata-sections ${DEBUG} ${CFLAGS}
-=======
 AR_APP = ar
 LINKER = ld
 FGCC_FLAGS = -c -nostdlib -ffunction-sections -fdata-sections ${DEBUG}
->>>>>>> 573f61b (json parser test)
 FILES = src/c/*.c src/c/os/*.c src/c/stdlib/*.c 		# OLD
 # FILES = $(shell find src/c src/c/os src/c/stdlib -name '*.c' ! -iname '*win*')
 GCCFLAGS = "\#"
@@ -88,19 +82,11 @@ compile:
 # Compile linker and loader for FSL
 #
 cloader:
-<<<<<<< HEAD
-	$(COMPILER) ${FGCC_FLAGS} ${DEBUG} ../fsl/loader.c -o $(BUILD)/loader.o
-	$(COMPILER) ${FGCC_FLAGS} ${DEBUG} ../fsl/fsl.c -o $(FGCC_OBJ)
-# 	$(LINKER) ${LDFLAGS} -o $(FGCC) $(FGCC_OBJ) $(BUILD)/loader.o $(BUILD)/$(LIB)
-	$(LINKER) --gc-sections -o $(FGCC) fsl_gcc.o build/loader.o build/libfsl.a \
-		$(shell $(COMPILER) -print-libgcc-file-name)
-=======
 	$(COMPILER) ${FGCC_FLAGS} ../fsl/loader.c -o $(BUILD)/loader.o
 	$(COMPILER) ${FGCC_FLAGS} ../fsl/fsl.c -o $(FGCC_OBJ)
 	$(LINKER) ${LDFLAGS} -o $(FGCC) $(FGCC_OBJ) $(BUILD)/loader.o $(BUILD)/$(LIB)
 # 	$(LINKER) --gc-sections -o $(FGCC) fsl_gcc.o build/loader.o build/libfsl.a \
 # 		$(shell $(COMPILER) -print-libgcc-file-name)
->>>>>>> 573f61b (json parser test)
 
 
 #
