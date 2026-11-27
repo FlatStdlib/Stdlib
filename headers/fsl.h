@@ -518,6 +518,7 @@ int 	get_args(char* argv[]);
 	public bool 		is_str_lowercase(string buffer);
 	public bool 		is_str_uppercase(string buffer);
 	public i32 			count_char(const string buffer, const char ch);
+	public i32 			find_char_from_end(const string buffer, const char ch);
 	public i32 			find_char(const string buffer, const char ch);
 	public i32 			find_char_at(const string buffer, const char ch, int match);
 	public i32 			__find_char(const string buffer, const char ch, int sz);

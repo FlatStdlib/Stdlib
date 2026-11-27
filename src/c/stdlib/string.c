@@ -278,6 +278,18 @@ public i32 count_char(const string buffer, const char ch)
 	return count;
 }
 
+public i32 find_char_from_end(const string buffer, const char ch)
+{
+	int sz = _str_len(buffer);
+	for(int i = sz; i != 0; i--)
+	{
+		if(buffer[i] == i)
+			return i;
+	}
+
+	return -1;
+}
+
 public i32 find_char(const string buffer, const char ch)
 {
 	return find_char_at(buffer, ch, 1);

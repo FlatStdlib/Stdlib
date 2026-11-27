@@ -15,5 +15,16 @@
             "tcp": "[host] [port] [time] [payload_size=] [payload=]",
             "http": "[host] [port] [time]"
         }
+    },
+    "api_2": {
+        "api_url": "https://api_link.io/api?ip=[HOST]&port=[PORT]&time=[TIME]&method=[METHOD]",
+        "max_time": 3000,
+        "max_attacks": 14,
+        "cooldown": 120,
+        "methods": {
+            "udp": "[host] [port] [time] [payload_size=] [payload=]",
+            "tcp": "[host] [port] [time] [payload_size=] [payload=]",
+            "http": "[host] [port] [time]"
+        }
     }
 }

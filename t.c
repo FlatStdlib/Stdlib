@@ -56,15 +56,15 @@ public map_t parse_json(string data, int len)
 {
     if(!data || !len)
         return NULL;
-        
+
     if(!str_startswith(data, "{") || !str_endswith(data, "}"))
         return NULL;
 
     map_t map = init_map();
     int line_c = 0, ulen = 0, idx = 0, in_q = false;
 
-    char key[100], value[100];
-    char branch_path[400], branch[255];
+    char key[100] = {0}, value[100] = {0};
+    char branch_path[400] = {0}, branch[255] = {0};
     int pbranch_len = 0, branch_len = 0;
 
     mem_cpy(branch, "/", 1);
@@ -109,11 +109,14 @@ public map_t parse_json(string data, int len)
                 case '}':
                     if(ulen > 0) {
                         branch_map_append(map, branch_path, key, value);
-                        mem_set(branch_path + (pbranch_len - branch_len), 0, _str_len(branch));
-                        pbranch_len -= _str_len(branch);
                     }
 
+                    int slen = _str_len(branch);
+                    mem_set(branch_path + pbranch_len - slen - 1, 0, slen);
+                    pbranch_len -= slen;
+
                     memzero(value, sizeof(value));
+                    memzero(key, sizeof(key));
                     ulen = 0;
                     continue;
                 case ':':
@@ -154,10 +157,6 @@ public map_t parse_json(string data, int len)
 
 int entry()
 {
-    uninit_mem();
-    set_heap_sz(_HEAP_PAGE_ * 10);
-    init_mem();
-
     int len = 0;
     string data = read_file("t.json", &len);
     if(!data)
@@ -167,8 +166,7 @@ int entry()
 	_printi(map->len), print("\n");
     
     for(int i = 0; i < map->len; i++)
-        if(str_endswith(map->fields[i]->branch, "/methods/"))
-            print_args((string []){"[ ", map->fields[i]->branch, " ] ", map->fields[i]->key, " -> ", map->fields[i]->value, "\n", 0});
+        print_args((string []){"[ ", map->fields[i]->branch, " ] ", map->fields[i]->key, " -> ", map->fields[i]->value, "\n", 0});
         
     map_Destruct(map);
 }
