@@ -24,6 +24,9 @@ string read_file(string filename, int *sz)
 
 public fn field_Destruct(field_t field)
 {
+    if(!field)
+        return;
+        
     if(field->branch)
         _pfree(field->branch);
 
@@ -38,6 +41,9 @@ public fn field_Destruct(field_t field)
 
 public fn map_Destruct(map_t map)
 {
+    if(!map)
+        return;
+
     for(int i = 0; i < map->len; i++)
     {
         field_Destruct(map->fields[i]);
@@ -84,13 +90,15 @@ public map_t parse_json(string data, int len)
                 case '\t': continue;
                 case '\n': continue;
                 case '{':
-                    if(ulen > 0) {
-                        mem_cpy(branch, value, ulen);
-                        mem_cpy(branch, "/", 1);
-                        branch_len = ulen + 1;
-                        pbranch_len += ulen + 1;
+                    int nlen = 0;
+                    if((nlen = _str_len(key)) > 0) {
+                        mem_cpy(branch, key, nlen);
+                        str_append(branch_path, key);
+                        str_append(branch_path, "/");
+                        branch_len = nlen + 1;
+                        pbranch_len += nlen + 1;
 
-                        print("Path -> "), println(branch_path);
+                        memzero(key, sizeof(key));
                     }
 
                     memzero(value, sizeof(value));
@@ -98,9 +106,9 @@ public map_t parse_json(string data, int len)
                     continue;
                 case '}':
                     if(ulen > 0) {
-                        mem_set(branch + (pbranch_len - branch_len), 0, branch_len);
-                        pbranch_len -= branch_len;
-                        branch_map_append(map, branch, key, value);
+                        branch_map_append(map, branch_path, key, value);
+                        mem_set(branch_path + (pbranch_len - branch_len), 0, _str_len(branch));
+                        pbranch_len -= _str_len(branch);
                     }
 
                     memzero(value, sizeof(value));
@@ -116,8 +124,11 @@ public map_t parse_json(string data, int len)
                     continue;
 
                 case ',':
-                    branch_map_append(map, branch, key, value);
-                    idx++;
+                    if(ulen > 0) {
+                        branch_map_append(map, branch_path, key, value);
+                        idx++;
+                    }
+
                     memzero(value, sizeof(value));
                     memzero(key, sizeof(key));
                     ulen = 0;
@@ -154,7 +165,8 @@ int entry()
 	_printi(map->len), print("\n");
     
     for(int i = 0; i < map->len; i++)
-        print_args((string []){map->fields[i]->key, " -> ", map->fields[i]->value, "\n", 0});
+        if(str_endswith(map->fields[i]->branch, "/methods/"))
+            print_args((string []){"[ ", map->fields[i]->branch, " ] ", map->fields[i]->key, " -> ", map->fields[i]->value, "\n", 0});
         
     map_Destruct(map);
 }
