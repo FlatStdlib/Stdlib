@@ -25,25 +25,55 @@ public sock_t _dial_tcp(u32 ip, int port)
     sock_t s = allocate(0, sizeof(_sock_t));
     s->fd = fd;
     s->addr = addr;
-    s->buff_len = 255;
+    s->buff_len = 1024;
 
     return s;
 }
 
-int entry()
+public fn send_response(sock_t socket, map_t headers, string data)
 {
-    u32 ip = dns_resolve("wttr.in");
+    char resp[1024];
+    str_append(resp, "GET / HTTP/1.1\r\n");
+
+    for(int i = 0; i < headers->len; i++)
+    {
+        str_append(resp, headers->fields[i]->key);
+        str_append(resp, ": ");
+        str_append(resp, headers->fields[i]->value);
+        str_append(resp, "\r\n");
+    }
+    
+    str_append(resp, "\r\n");
+    if(data) {
+        str_append(resp, data);
+        str_append(resp, "\r\n");
+    }
+
+    sock_write(socket, resp);
+}
+
+int entry(u8 argc, string argv[])
+{
+    if(argc < 2)
+    {
+        printf("[ x ] Invalid arguments provided\nUsage ", argv[0], " <url>\n");
+        return 1;
+    }
+    map_t default_headers = init_map();
+    map_append(default_headers, "Host", argv[1]);
+    map_append(default_headers, "User-Agent", "fsl-web-v1");
+    map_append(default_headers, "Accept", "*/*");
+
+    u32 ip = dns_resolve(argv[1]);
     sock_t s = _dial_tcp(ip, 80);
     if(!s || s->fd < 0)
         return 1;
 
     printf("[ + ] Connected....!\n");
-    if(sock_write(s, PAYLOAD) <= 0)
-        fsl_warning("FAILED");
+    send_response(s, default_headers, NULL);
 
     printf("[ + ] Reading....!\n");
-
-    for(int i = 0; i < 40; i++)
+    for(int i = 0; i < 2; i++)
     {
         string data = sock_read(s, NULL);
         if(!data || data[0] == '0')
