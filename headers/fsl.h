@@ -713,6 +713,13 @@ int 	get_args(char* argv[]);
 	public bool 		validate_ip(string q);
 	public fn 			sock_close(sock_t);
 	public int 			sock_set_read_timeout(sock_t s, int delay);
+
+	// net.c
+	static u16 		dns_u16(u8 *p);
+	static u32 		dns_u32(u8 *p);
+	static int 		dns_skip_name(u8 *buf, int size, int *offset);
+	static int 		dns_build_query(u8 *buf, string hostname);
+	u32 			dns_resolve(string hostname);
 #endif
 
 /*

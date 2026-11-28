@@ -305,18 +305,6 @@ public int parse_ipv4(const char *ip, unsigned int *out)
     return 1;
 }
 
-public string convert_ip(unsigned int ip) {
-    static char buf[16];
-
-    unsigned char b1 = (ip >> 24) & 0xFF;
-    unsigned char b2 = (ip >> 16) & 0xFF;
-    unsigned char b3 = (ip >> 8)  & 0xFF;
-    unsigned char b4 = ip & 0xFF;
-
-    __sprintf(buf, "%u.%u.%u.%u", &b1, &b2, &b3, &b4);
-    return buf;
-}
-
 public u8 _ntohs(unsigned short x) {
     return (x >> 8) | (x << 8);
 }
