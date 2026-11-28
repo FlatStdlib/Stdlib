@@ -1,6 +1,10 @@
 #include <fsl.h>
 
-#define PAYLOAD "GET / HTTP/1.1\r\nHost: api.ipify.org\r\nUser-Agent: fsl-libweb-v1\r\nAccept: */*\r\n\r\n"
+
+#define FSL_PAYLOAD "GET / HTTP/1.1\r\nHost: api.ipify.org\r\nUser-Agent: fsl-web-v1\r\nAccept: */*\r\n\r\n"
+
+// wttr.in only seem to return ASCII art when curl user-agent is used
+#define PAYLOAD "GET / HTTP/1.1\r\nHost: wttr.in\r\nUser-Agent: curl/8.5.0\r\nAccept: */*\r\n\r\n"
 
 public sock_t _dial_tcp(u32 ip, int port)
 {
@@ -21,14 +25,14 @@ public sock_t _dial_tcp(u32 ip, int port)
     sock_t s = allocate(0, sizeof(_sock_t));
     s->fd = fd;
     s->addr = addr;
-    s->buff_len = 1024;
+    s->buff_len = 255;
 
     return s;
 }
 
 int entry()
 {
-    u32 ip = dns_resolve("api.ipify.org");
+    u32 ip = dns_resolve("wttr.in");
     sock_t s = _dial_tcp(ip, 80);
     if(!s || s->fd < 0)
         return 1;
@@ -38,8 +42,16 @@ int entry()
         fsl_warning("FAILED");
 
     printf("[ + ] Reading....!\n");
-    string data = sock_read(s, NULL);
-    printf(data);
+
+    for(int i = 0; i < 40; i++)
+    {
+        string data = sock_read(s, NULL);
+        if(!data || data[0] == '0')
+            break;
+            
+        printf(data);
+        _pfree(data);
+    }
 
     return 0;
 }
