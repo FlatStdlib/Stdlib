@@ -27,7 +27,7 @@ LDFLAGS = --gc-sections
 AR_APP = ar
 LINKER = ld
 FGCC_FLAGS = -c -nostdlib -ffunction-sections -fdata-sections ${DEBUG}
-FILES = src/c/*.c src/c/os/*.c src/c/stdlib/*.c 		# OLD
+FILES = src/c/*.c src/c/libs/*.c src/c/stdlib/*.c 		# OLD
 # FILES = $(shell find src/c src/c/os src/c/stdlib -name '*.c' ! -iname '*win*')
 GCCFLAGS = "\#"
 

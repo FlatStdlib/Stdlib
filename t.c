@@ -35,5 +35,5 @@ int entry()
     for(int i = 0; i < map->len; i++)
         print_args((string []){"[ ", map->fields[i]->branch, " ] ", map->fields[i]->key, " -> ", map->fields[i]->value, "\n", 0});
         
-    map_Destruct(map);
+    map_destruct(map);
 }
