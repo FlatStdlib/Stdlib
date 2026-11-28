@@ -427,7 +427,6 @@ int 	get_args(char* argv[]);
 
 	public fn 			set_heap_sz(int n);
 	public fn 			set_heap_debug(void);
-	private fn 			req_memory(void);
 
 	public fn        	init_mem(void);
 	public fn        	uninit_mem(void);

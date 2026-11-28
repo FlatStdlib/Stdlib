@@ -45,13 +45,8 @@ __attribute__((optimize("omit-frame-pointer"))) public fn init_mem(void) {
     #elif defined(__arm__)
         #warning "Compiling for arm"
         ret = __sys_mmap(0, _HEAP_PAGE_, 0x1|0x2, 0x2|0x20, -1, 0);
-<<<<<<< HEAD
-        if (ret <= 0)
-            fsl_panic("mmap failed!");
-=======
     #elif defined(_MIPS_SIM)
         ret = __sys_mmap(0, _HEAP_PAGE_, 0x1|0x2, 0x2|0x20, -1, 0);
->>>>>>> 573f61b (json parser test)
     #endif
     
     if (ret <= 0)
