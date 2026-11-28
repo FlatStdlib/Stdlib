@@ -163,7 +163,7 @@ int entry()
         return 1;
 
     map_t map = parse_json(data, len);
-	_printi(map->len), print("\n");
+	_printf("Map Keys: %d\n", (ptr)&map->len);
     
     for(int i = 0; i < map->len; i++)
         print_args((string []){"[ ", map->fields[i]->branch, " ] ", map->fields[i]->key, " -> ", map->fields[i]->value, "\n", 0});
