@@ -567,6 +567,9 @@ int 	get_args(char* argv[]);
 	typedef _map map;
 	typedef _map *map_t;
 
+	/*
+		src/c/stdlib/map.c
+	*/
 	public map_t 		init_map(void);
 	public bool 		map_append(map_t map, string key, string value);
 	public bool 		branch_map_append(map_t map, string branch, string key, string value);
@@ -574,6 +577,11 @@ int 	get_args(char* argv[]);
 	public int 			find_key(map_t map, string key);
 	public fn 			field_destruct(field_t field);
 	public fn 			map_destruct(map_t map);
+
+	/*
+		src/c/libs/json.c
+	*/
+	public map_t 		parse_json(string data, int len);
 #endif
 
 /*

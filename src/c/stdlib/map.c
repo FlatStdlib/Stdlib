@@ -73,8 +73,15 @@ public int find_key(map_t map, string key)
 	return -1;
 }
 
+
 public fn field_destruct(field_t field)
 {
+	if(!field)
+		return;
+
+	if(field->branch)
+		pfree(field->branch, 1);
+
 	if(field->key)
 		pfree(field->key, 1);
 
@@ -86,6 +93,9 @@ public fn field_destruct(field_t field)
 
 public fn map_destruct(map_t map)
 {
+	if(!map)
+		return;
+		
 	if(map->fields)
 	{
 		for(int i = 0; i < map->len; i++)
