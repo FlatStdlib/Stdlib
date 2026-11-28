@@ -29,26 +29,17 @@ public sock_t _dial_tcp(u32 ip, int port)
 int entry()
 {
     u32 ip = dns_resolve("api.ipify.org");
-    println("GoT IP");
-
     sock_t s = _dial_tcp(ip, 80);
     if(!s || s->fd < 0)
         return 1;
 
-    println("[ + ] Connected...!");
+    printf("[ + ] Connected....!\n");
     if(sock_write(s, PAYLOAD) <= 0)
         fsl_warning("FAILED");
 
-    println("[ + ] Reading...!");
-    string data;
-    while(1)
-    {
-        data = sock_read(s, NULL);
-        if(!data)
-            break;
-
-        println(data);
-    }
+    printf("[ + ] Reading....!\n");
+    string data = sock_read(s, NULL);
+    printf(data);
 
     return 0;
 }

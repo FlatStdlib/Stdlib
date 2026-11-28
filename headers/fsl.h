@@ -27,6 +27,9 @@ extern int __FSL_DEBUG__;
 
 		#define _FSL_SIGHANDLER_H
 	
+	#define printf(...) \
+		print_args((string []){__VA_ARGS__, 0})
+
 	#define _printf(format, ...) \
 			_sprintf(_OUTPUT_, format, (void *[]){__VA_ARGS__, 0}); \
 			print(_OUTPUT_);
