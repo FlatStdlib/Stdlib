@@ -78,7 +78,7 @@ int entry(u8 argc, string argv[])
         _pfree(data);
     }
 
-    map_destruct(map);
+    map_destruct(default_headers);
     sock_close(s);
     return 0;
 }
