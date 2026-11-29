@@ -1,11 +1,5 @@
 #include <fsl.h>
 
-
-#define FSL_PAYLOAD "GET / HTTP/1.1\r\nHost: api.ipify.org\r\nUser-Agent: fsl-web-v1\r\nAccept: */*\r\n\r\n"
-
-// wttr.in only seem to return ASCII art when curl user-agent is used
-#define PAYLOAD "GET / HTTP/1.1\r\nHost: wttr.in\r\nUser-Agent: curl/8.5.0\r\nAccept: */*\r\n\r\n"
-
 public sock_t _dial_tcp(u32 ip, int port)
 {
     fd_t fd = __syscall__(AF_INET, 1, 0, -1, -1, -1, _SYS_SOCKET);
@@ -59,6 +53,7 @@ int entry(u8 argc, string argv[])
         printf("[ x ] Invalid arguments provided\nUsage ", argv[0], " <url>\n");
         return 1;
     }
+
     map_t default_headers = init_map();
     map_append(default_headers, "Host", argv[1]);
     map_append(default_headers, "User-Agent", "fsl-web-v1");
@@ -83,5 +78,7 @@ int entry(u8 argc, string argv[])
         _pfree(data);
     }
 
+    map_destruct(map);
+    sock_close(s);
     return 0;
 }
