@@ -24,10 +24,18 @@ public sock_t _dial_tcp(u32 ip, int port)
     return s;
 }
 
-public fn send_response(sock_t socket, map_t headers, string data)
+public fn send_response(sock_t socket, string path, map_t headers, string data)
 {
     char resp[1024];
-    str_append(resp, "GET / HTTP/1.1\r\n");
+
+    if(path)
+    {
+        str_append(resp, "GET ");
+        str_append(resp, path);
+        str_append(resp, " HTTP/1.1\r\n");
+    } else {
+        str_append(resp, "GET / HTTP/1.1\r\n");
+    }
 
     for(int i = 0; i < headers->len; i++)
     {
@@ -36,7 +44,7 @@ public fn send_response(sock_t socket, map_t headers, string data)
         str_append(resp, headers->fields[i]->value);
         str_append(resp, "\r\n");
     }
-    
+
     str_append(resp, "\r\n");
     if(data) {
         str_append(resp, data);
@@ -59,13 +67,33 @@ int entry(u8 argc, string argv[])
     map_append(default_headers, "User-Agent", "fsl-web-v1");
     map_append(default_headers, "Accept", "*/*");
 
+    int pos = 0;
+    if((pos = array_contains_str((array)argv, "--headers")) > -1)
+    {
+        for(int i = pos; i < argc; i++)
+        {
+            int value = 0;
+            if((value = find_char(argv[i], '=')) > 1)
+            {
+                argv[i][value] = '\0';
+                AUTO string copy = to_heap(argv[i], value);
+                map_append(default_headers, copy, argv[i] + value + 1);
+            }
+        }
+    }
+
     u32 ip = dns_resolve(argv[1]);
     sock_t s = _dial_tcp(ip, 80);
     if(!s || s->fd < 0)
         return 1;
 
     printf("[ + ] Connected....!\n");
-    send_response(s, default_headers, NULL);
+
+    send_response(s, NULL, default_headers, NULL);
+    for(int i = 0; i < default_headers->len; i++)
+    {
+        printf("< ", default_headers->fields[i]->key, ": ", default_headers->fields[i]->value, "\n");
+    }
 
     printf("[ + ] Reading....!\n");
     for(int i = 0; i < 2; i++)
@@ -73,8 +101,8 @@ int entry(u8 argc, string argv[])
         string data = sock_read(s, NULL);
         if(!data || data[0] == '0')
             break;
-            
-        printf(data);
+
+        printf("> ", data, "\n");
         _pfree(data);
     }
 
