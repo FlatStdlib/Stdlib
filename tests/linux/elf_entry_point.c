@@ -15,7 +15,7 @@ int entry()
 
     u64 e_entry = *(u64 *)(c0de + 0x18);
 
-    void *(*n)() = (void *(*)())c0de + e_entry;
+    int (*n)() = (int (*)())c0de + e_entry;
     n();
 
     file_close(fd);
