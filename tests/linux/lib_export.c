@@ -19,21 +19,7 @@ void printv(char *q)
 	_print("\n");
 }
 
-int find_fnc(char *find, void **handle)
-{
-	EXPORT_TABLE(
-		EXPORT_FNC(_print),
-		EXPORT_FNC(printv)
-	);
-
-	for(export_t *fnc = FNCS; fnc->name; fnc++)
-	{
-		if(str_cmp((string)fnc->name, find) == 0)
-		{
-			*handle = fnc->function;
-			return 1;
-		}
-	}
-
-	return 0;
-}
+EXPORT_TABLE(
+	EXPORT_FNC(_print),
+	EXPORT_FNC(printv)
+);

@@ -14,6 +14,18 @@ typedef struct
     {#x, (void *)x}
 
 #define EXPORT_TABLE(...) \
-    export_t FNCS[] = {__VA_ARGS__, {0, 0}}
+    int find_fnc(char *find, void **handle) \
+    { \
+        export_t FNCS[] = {__VA_ARGS__, {0, 0}}; \
+        for(export_t *fnc = FNCS; fnc->name; fnc++) \
+        { \
+            if(str_cmp((string)fnc->name, find) == 0) \
+            { \
+                *handle = fnc->function; \
+                return 1; \
+            } \
+        } \
+        return 0; \
+    }
 
 #endif
