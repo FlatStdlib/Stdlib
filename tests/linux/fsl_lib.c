@@ -7,11 +7,13 @@ int entry()
     set_heap_sz(_HEAP_PAGE_ * 30);
     init_mem();
 
-    void *fnc;
+    void *(*fnc)(char *) = NULL;
     lib_t lib = open_lib("libtest", "a.out");
 
     int ret = ((int (*)(string, void **))lib->ctx)("print", &fnc);
+    if(!fnc)
+        fsl_warning("Unable to find function");
+
     print("Return Value: "), printi(ret), println(NULL);
-    
-    ((void *(*)(char *))fnc)("TEST\n");
+    fnc("TEST\n");
 }
