@@ -9,5 +9,3 @@ typedef struct
 
 #define EXPORT_TABLE(...) \
     export_t FNCS[] = {__VA_ARGS__, {0, 0}}
-
-#define TOTAL_FNCS sizeof(FNCS) / sizeof(export_t)

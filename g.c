@@ -1,3 +1,4 @@
+/* EXPORTED LIB TEST VERSION */
 #include <fsl.h>
 #include <export.h>
 
@@ -25,11 +26,11 @@ int find_fnc(char *find, void **handle)
 		EXPORT_FNC(printv)
 	);
 
-	for(int i = 0; i < TOTAL_FNCS; i++)
+	for(export_t *fnc = FNCS; fnc->name; fnc++)
 	{
-		if(str_cmp((string)FNCS[i].name, find) == 0)
+		if(str_cmp((string)fnc->name, find) == 0)
 		{
-			*handle = FNCS[i].function;
+			*handle = fnc->function;
 			return 1;
 		}
 	}

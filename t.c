@@ -20,7 +20,7 @@ lib_t open_lib(string lib_name, string filepath)
     int sz = file_content_size(fd);
     int _sz = sz / 4096;
     int main_sz = 4096 * _sz < sz ? 4096 * (_sz + 1) : 4096 * _sz;
-    
+
     u8 *c0de = (u8 *)__sys_mmap(0, main_sz, 0x1 | 0x2 | 0x4, 0x2 | 0x20, -1, 0);
     if(c0de <= 0)
         return NULL;
@@ -47,7 +47,7 @@ fn lib_destruct(lib_t lib)
         _pfree(lib->name);
 
     if(lib->mmap)
-        __syscall__((long)lib->mmap, 0, 0, 0, 0, 0, _SYS_MUNMAP);
+        __syscall__((long)lib->mmap, lib->mmap_sz, 0, 0, 0, 0, _SYS_MUNMAP);
 }
 
 int entry()
