@@ -804,3 +804,17 @@ int 	get_args(char* argv[]);
 
 	public fn 			_enable_sig_handler(handler_t fnc);
 #endif
+
+#ifdef _FSL_EXPORTS_H
+	typedef struct 
+	{
+		string name;
+		void *ctx;
+		void *mmap;
+		u32 mmap_sz;
+	} _exported_lib;
+
+	typedef _exported_lib *lib_t;
+	lib_t open_lib(string lib_name, string filepath);
+	fn lib_destruct(lib_t lib);
+#endif

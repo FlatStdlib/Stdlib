@@ -1,15 +1,6 @@
 /* Binary Entry Point */
+#define _FSL_EXPORTS_H
 #include "../../headers/fsl.h"
-
-typedef struct 
-{
-    string name;
-    void *ctx;
-    void *mmap;
-    u32 mmap_sz;
-} _exported_lib;
-
-typedef _exported_lib *lib_t;
 
 lib_t open_lib(string lib_name, string filepath)
 {
