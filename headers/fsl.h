@@ -12,6 +12,7 @@ extern int __FSL_DEBUG__;
 #ifndef __NO_FSL__
 	#define __FSL__
 	
+		#define _FSL_OS
 		#define _FSL_INT_H
 		#define _FSL_CHAR_H
 		#define _FSL_STR_H
@@ -19,9 +20,9 @@ extern int __FSL_DEBUG__;
 		#define _FSL_MAP_H
 		#define _FSL_MEM_H
 		#define _FSL_FILE_H
-		#define _FSL_OS
 		#define _FSL_SOCKET_H
 		#define _FSL_THREAD_H
+		#define _FSL_EXPORTS_H
 		#define _FSL_INTERNAL_H
 		#define _FSL_ALLOCATOR_H
 

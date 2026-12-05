@@ -1,5 +1,4 @@
 /* Binary Entry Point */
-#define _FSL_EXPORTS_H
 #include "../../headers/fsl.h"
 
 lib_t open_lib(string lib_name, string filepath)
@@ -24,7 +23,7 @@ lib_t open_lib(string lib_name, string filepath)
 
     lib_t lib = allocate(0, sizeof(_exported_lib));
     lib->name = lib_name;
-    lib->ctx = c0de + e_entry;
+    lib->ctx = (int (*)(string, void **))(c0de + e_entry);
     lib->mmap = c0de;
     lib->mmap_sz = main_sz;
 
