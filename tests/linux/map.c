@@ -9,7 +9,7 @@ int entry()
 	int len = __get_size__(map->fields) / sizeof(_field);
 	_printi(len), print("\n");
     for(int i = 0; i < len - 1; i++)
-        print_args((string []){map->fields[i]->key, " -> ", map->fields[i]->value, "\n", 0});
+        printf(map->fields[i]->key, " -> ", map->fields[i]->value, "\n");
 
     return 0;
 }

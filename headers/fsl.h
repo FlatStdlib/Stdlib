@@ -809,7 +809,7 @@ int 	get_args(char* argv[]);
 	typedef struct 
 	{
 		string name;
-		void *ctx;
+		int (*ctx)(string, void **);
 		void *mmap;
 		u32 mmap_sz;
 	} _exported_lib;

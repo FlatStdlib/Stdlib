@@ -38,7 +38,11 @@ int entry()
 	_printf("Map Keys: %d\n", (ptr)&map->len);
     
     for(int i = 0; i < map->len; i++)
-        print_args((string []){"[ ", map->fields[i]->branch, " ] ", map->fields[i]->key, " -> ", map->fields[i]->value, "\n", 0});
+        printf(
+            "[ ", map->fields[i]->branch, " ] ", 
+            map->fields[i]->key, " -> ", map->fields[i]->value, 
+            "\n"
+        );
         
     map_destruct(map);
 }
