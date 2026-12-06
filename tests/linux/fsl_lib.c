@@ -18,7 +18,7 @@ lib_t fncs[] = {
     ((int_ret)fncs[1]->ctx)(x, y)
 
 #define print_ln(x) \
-    ((void *(*)(string))fncs[2]->ctx)(x)
+    ((_fn)fncs[2]->ctx)(x)
 
 int entry()
 {
