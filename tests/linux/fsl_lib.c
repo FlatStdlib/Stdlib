@@ -2,13 +2,20 @@
 #include <fsl.h>
 
 typedef int (*int_ret)(char *buff, int sz);
-typedef void (*fn_ret)(char *q);
+typedef void (*_fn)(char *q);
 
 lib_t fncs[] = {
     &(_exported_lib){"_print_", NULL },
     &(_exported_lib){"get_stdin", NULL },
+    &(_exported_lib){"print_ln", NULL },
     NULL
 };
+
+#define _print_(x) \
+    ((_fn)fncs[0]->ctx)(x)
+
+#define get_stdin(x, y) \
+    ((int_ret)fncs[1]->ctx)(x, y)
 
 int entry()
 {
@@ -19,19 +26,19 @@ int entry()
     void *fn;
     lib_t lib = open_lib("libtest", "lib.fsl");
 
-    for(int i = 0; i < 2; i++)
+    for(int i = 0; i < 3; i++)
     {
         if(lib->ctx(fncs[i]->name, (void **)&fncs[i]->ctx) == 69)
             _printf("Unable to read %s\n", fncs[i]->name);
     }
 
     char LULZ[255];
-    int bytes = ((int_ret)fncs[1]->ctx)(LULZ, 255);
+    int bytes = get_stdin(LULZ, 255);
     if(bytes <= 2) {
         fsl_warning("Failed");
         mem_cpy(LULZ, "[ x ]\n", 6);
     }
 
-    ((fn_ret)fncs[0]->ctx)("Stdin: ");
-    ((fn_ret)fncs[0]->ctx)(LULZ);
+    _print_("Stdin: ");
+    _print_(LULZ);
 }
