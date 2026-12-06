@@ -811,6 +811,7 @@ int 	get_args(char* argv[]);
 	{
 		string name;
 		int (*ctx)(string, void **);
+		fd_t file;
 		void *mmap;
 		u32 mmap_sz;
 	} _exported_lib;

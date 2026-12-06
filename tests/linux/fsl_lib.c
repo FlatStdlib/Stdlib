@@ -1,9 +1,14 @@
 #define _FSL_EXPORTS_H
 #include <fsl.h>
 
-/* Function Declarations */
-void (*_print_)(char *q);
-int (*get_stdin)(char *buff, int sz);
+typedef int (*int_ret)(char *buff, int sz);
+typedef void (*fn_ret)(char *q);
+
+lib_t fncs[] = {
+    &(_exported_lib){"_print_", NULL },
+    &(_exported_lib){"get_stdin", NULL },
+    NULL
+};
 
 int entry()
 {
@@ -14,24 +19,19 @@ int entry()
     void *fn;
     lib_t lib = open_lib("libtest", "lib.fsl");
 
-    int ret = lib->ctx("_print_", &fn);
-    if(!fn)
-        fsl_warning("Unable to find function");
-
-    _printf("Return Value: %d\n", &ret);
-    _print_ = fn;
-
-    
-    ret = lib->ctx("get_stdin", &fn);
-    if(!fn)
-        fsl_warning("Unable to find function");
-
-    _printf("Return Value: %d\n", &ret);
-    get_stdin = fn;
-
+    for(int i = 0; i < 2; i++)
+    {
+        if(lib->ctx(fncs[i]->name, (void **)&fncs[i]->ctx) == 69)
+            _printf("Unable to read %s\n", fncs[i]->name);
+    }
 
     char LULZ[255];
-    int bytes = get_stdin(LULZ, 255);
-    _print_("Stdin: ");
-    _print_(LULZ);
+    int bytes = ((int_ret)fncs[1]->ctx)(LULZ, 255);
+    if(bytes <= 2) {
+        fsl_warning("Failed");
+        mem_cpy(LULZ, "[ x ]\n", 6);
+    }
+
+    ((fn_ret)fncs[0]->ctx)("Stdin: ");
+    ((fn_ret)fncs[0]->ctx)(LULZ);
 }

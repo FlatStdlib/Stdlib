@@ -26,8 +26,8 @@ lib_t open_lib(string lib_name, string filepath)
     lib->ctx = (int (*)(string, void **))(c0de + e_entry);
     lib->mmap = c0de;
     lib->mmap_sz = main_sz;
+    lib->file = fd;
 
-    file_close(fd);
     return lib;
 }
 
@@ -35,6 +35,9 @@ fn lib_destruct(lib_t lib)
 {
     if(lib->name)
         _pfree(lib->name);
+
+    if(lib->file)
+        file_close(lib->file);
 
     if(lib->mmap)
         __syscall__((long)lib->mmap, lib->mmap_sz, 0, 0, 0, 0, _SYS_MUNMAP);

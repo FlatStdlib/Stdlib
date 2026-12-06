@@ -25,7 +25,7 @@ int get_stdin(string b, int sz)
 	register long size asm("rdx") = sz;
 	register long op asm("rdi") = 0;
 	register long rd asm("rax") = 0;
-	asm("syscall\n");
+	asm("syscall\n" "ret\n");
 }
 
 EXPORT_TABLE(
