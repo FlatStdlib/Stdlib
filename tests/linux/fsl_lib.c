@@ -1,8 +1,8 @@
 #define _FSL_EXPORTS_H
 #include <fsl.h>
 
-typedef int (*int_ret)(char *buff, int sz);
-typedef void (*_fn)(char *q);
+typedef int (*int_ret)(string buff, int sz);
+typedef void (*_fn)(string q);
 
 lib_t fncs[] = {
     &(_exported_lib){"_print_", NULL },
@@ -16,6 +16,9 @@ lib_t fncs[] = {
 
 #define get_stdin(x, y) \
     ((int_ret)fncs[1]->ctx)(x, y)
+
+#define print_ln(x) \
+    ((void *(*)(string))fncs[2]->ctx)(x)
 
 int entry()
 {
