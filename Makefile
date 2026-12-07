@@ -52,9 +52,10 @@ setup:
 count:
 	wc -l \
 	src/c/*.c \
-	src/c/os/*.c \
+	src/c/libs/*.c \
 	src/c/stdlib/*.c \
 	headers/*.h \
+	headers/architectures/*.h \
 	tests/linux/*.c \
 	tests/windows/*.c \
 	src/asm/*.asm

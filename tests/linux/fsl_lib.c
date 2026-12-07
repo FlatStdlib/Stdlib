@@ -1,3 +1,4 @@
+// gcc fsl_lib_export.c -o lib.fsl -nostdlib -nostdinc -lfsl -I /usr/include -Wl,-e,find_fnc
 #define _FSL_EXPORTS_H
 #include <fsl.h>
 
