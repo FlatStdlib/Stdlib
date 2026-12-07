@@ -52,6 +52,7 @@ public bool entry(int argc, string argv[])
 		println(m.fields[i]->key);
 	}
 
+	map_destruct(&m);
 	map__destruct(&m, 0);
 	return 0;
 }

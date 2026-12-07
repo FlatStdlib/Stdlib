@@ -3,7 +3,7 @@ int dck = 0;
 
 public fn next_fn()
 { println("TEST"); }
-//<t:1791132661:R>
+
 public void test()
 {
     char NIG[5];
