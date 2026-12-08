@@ -1,12 +1,16 @@
+/* A Simple and mini HTTP curl */
 #include <fsl.h>
 
 typedef struct 
 {
-    string  url;
-    string  path;
-    map_t   headers;
-    map_t   cookies;
-    sock_t  con;
+    string  status;     // StatusCode
+    int     code;       // Code
+    string  version;    // HTTP Version
+    string  url;        // URL
+    string  path;       // Path
+    map_t   headers;    // Headers
+    map_t   cookies;    // Cookies
+    sock_t  con;        // Con
 } http_resposne;
 
 typedef http_resposne *hresp_t;
@@ -71,15 +75,19 @@ public fn send_response(sock_t socket, string path, map_t headers, string data)
     }
 
     print("< "), print(resp);
-    for(int i = 0; i < headers->len; i++)
+    if(headers)
     {
-        str_append(resp, headers->fields[i]->key);
-        str_append(resp, ": ");
-        str_append(resp, headers->fields[i]->value);
+        for(int i = 0; i < headers->len; i++)
+        {
+            str_append(resp, headers->fields[i]->key);
+            str_append(resp, ": ");
+            str_append(resp, headers->fields[i]->value);
+            str_append(resp, "\r\n");
+        }
+
         str_append(resp, "\r\n");
     }
 
-    str_append(resp, "\r\n");
     if(data) {
         str_append(resp, data);
         str_append(resp, "\r\n");
