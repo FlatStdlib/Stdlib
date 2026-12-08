@@ -1,6 +1,4 @@
 *.swp
-*.a
-*.o
 t
 fsl
 a.out
