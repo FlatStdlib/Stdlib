@@ -66,7 +66,7 @@ public int find_key(map_t map, string key)
 
 	for(int i = 0; i < map->len; i++)
 	{
-		if(mem_cmp(map->fields[i]->key, key, str_len(key)))
+		if(str_cmp(map->fields[i]->key, key))
 			return i;
 	}
 

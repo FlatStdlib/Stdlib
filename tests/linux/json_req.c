@@ -91,8 +91,9 @@ int entry(u8 argc, string argv[])
     printf("[ + ] Connected....!\n");
 
     int spos = 0;
-    if((spos = array_contains_str((array)argv, "--path")) > -1) {
-        send_response(s, argv[spos + 1], default_headers, NULL);
+    if((spos = find_char(argv[1], '/')) > -1) {
+        argv[1][spos] = '\0';
+        send_response(s, argv[1] + spos + 1, default_headers, NULL);
     } else {
         send_response(s, NULL, default_headers, NULL);
     }
