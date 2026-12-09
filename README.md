@@ -44,7 +44,18 @@ You can install with different compilers by doing
 ```bash
 sudo make COMPILER=<compiler>
 ```
+
 # Install
+
+Head Over to ``builds/`` directory and look for your architecture version!
+
+Example
+```bash
+wget https://raw.githubusercontent.com/FlatStdlib/Stdlib/refs/heads/main/builds/x86_64/libfsl.a
+mv libfsl.a /usr/lib/
+```
+
+# Install and Build from Source
 
 This installation is still being developed
 
