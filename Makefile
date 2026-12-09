@@ -45,6 +45,18 @@ all: setup compile cloader move clean compile_asm # test_run
 edit:
 	nano -m *.md Makefile *.py **/*.h **/*.c src/asm/*.asm src/c/*.c src/c/stdlib/*.c
 
+SOURCE:
+	wget https://raw.githubusercontent.com/FlatStdlib/Stdlib/refs/heads/main/builds/x86_64/libfsl.a
+	mv libfsl.a /usr/lib/
+	wget https://github.com/FlatStdlib/Stdlib/blob/main/headers/fsl.h
+	wget https://github.com/FlatStdlib/Stdlib/blob/main/headers/asm.h
+	mv fsl.h /usr/include
+	mv asm.h /usr/include
+
+	mkdir /usr/include/architectures
+	wget https://github.com/FlatStdlib/Stdlib/blob/main/headers/architectures/x86_64.h
+	mv x86_64.h /usr/include/architectures
+
 setup:
 	mkdir -p $(BUILD)
 

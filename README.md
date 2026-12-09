@@ -51,8 +51,9 @@ Head Over to ``builds/`` directory and look for your architecture version!
 
 Example
 ```bash
-wget https://raw.githubusercontent.com/FlatStdlib/Stdlib/refs/heads/main/builds/x86_64/libfsl.a
-mv libfsl.a /usr/lib/
+wget raw.githubusercontent.com/FlatStdlib/Stdlib/refs/heads/main/Makefile
+make SOURCE
+
 ```
 
 # Install and Build from Source
