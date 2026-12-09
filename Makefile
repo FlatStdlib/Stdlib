@@ -52,7 +52,7 @@ SOURCE:
 	wget https://raw.githubusercontent.com/FlatStdlib/Stdlib/refs/heads/main/builds/x86_64/libfsl.a
 	wget https://raw.githubusercontent.com/FlatStdlib/Stdlib/refs/heads/main/builds/x86_64/loader.o
 	mv libfsl.a /usr/lib/
-	mv loader.a /usr/lib/
+	mv loader.o /usr/lib/
 
 	wget https://raw.githubusercontent.com/FlatStdlib/Stdlib/refs/heads/main/builds/x86_64/fsl-gcc
 	mv fsl-gcc /bin/fsl
