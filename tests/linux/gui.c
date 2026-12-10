@@ -6,11 +6,15 @@
 typedef struct { int x, y; } _pos;
 
 typedef _pos sz_t;
+typedef _pos location_t;
+
+typedef GLFWwindow *gui_window;
+
 typedef struct 
 {
-    GLFWwindow *window;
-    u32 background;
-    sz_t size;
+    gui_window  window;
+    u32         background;
+    sz_t        size;
 } _guiapp;
 
 typedef _guiapp *gui_t;
