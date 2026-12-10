@@ -16,7 +16,7 @@ typedef struct
 typedef _guiapp *gui_t;
 typedef _guiapp App;
 
-gui_t init_gui()
+gui_t init_gui(int w, int h, string title)
 {
     App a;
     memzero(&a, sizeof(App));
@@ -24,14 +24,14 @@ gui_t init_gui()
         return NULL;
 
     glfwWindowHint(GLFW_RESIZABLE, GL_FALSE);
-    a.window = glfwCreateWindow(800, 500, "Hi", NULL, NULL);
+    a.window = glfwCreateWindow(w, h, title, NULL, NULL);
     if(!a.window)
         return NULL;
 
     glfwMakeContextCurrent(a.window);
     glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
-    glOrtho(0, 800, 500, 0, -1, 1);
+    glOrtho(0, w, h, 0, -1, 1);
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
 
