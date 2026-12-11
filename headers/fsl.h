@@ -354,7 +354,7 @@ int 	get_args(char* argv[]);
 
 	
 	/* Required for variable zero '= {0};' */
-	#if defined(__GNUC__) || defined(__TINYC__) || defined(__clang__) || defined(__arm__) || defined(_MIPS_SIM)
+	#if defined(__TINYC__) || defined(__clang__) || defined(__arm__) || defined(_MIPS_SIM)
 		#define memset mem_set
 	#endif
 
