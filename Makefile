@@ -133,12 +133,12 @@ clean:
 # Test all test files in 'tests/'
 #
 test_run:
-	fsl tests/linux/heap.c -o heap --debug && ./heap
+	fsl tests/linux/heap.c -o heap && ./heap
 	fsl tests/linux/file.c -o file && ./file
 	fsl tests/linux/thread.c -o thread && ./thread
 	fsl tests/linux/map.c -o map && ./map
 	fsl tests/linux/array.c -o array && ./array
-	fsl tests/linux/c_stdlib_fsl_support.c -o cstdlib_fsl --debug && ./cstdlib_fsl
+	fsl tests/linux/c_stdlib_fsl_support.c -o cstdlib_fsl && ./cstdlib_fsl
 	gcc tests/linux/c_stdlib_fsl_support.c -o cstdlib_fsl -lfsl && ./cstdlib_fsl
 	fsl tests/linux/change_heap.c -o change_heap && ./change_heap
 	rm -rf heap file thread map array cstdlib_fsl change_heap *.o
