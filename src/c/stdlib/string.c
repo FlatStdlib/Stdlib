@@ -352,19 +352,19 @@ public i32 find_last_char_at(const string buffer, const char ch)
     return -1;
 }
 
-public int _find_char_at(const string buffer, const char ch, int match, int *start)
+public int _find_char_at(const string buffer, const char ch, int match, int start)
 {
 	if(!buffer)
     	return -1;
 
 	int count = 0;
-    for(;buffer[*start] != '\0'; (*start)++)
-    {
-    	if(buffer[*start] == ch)
+	for(int i = start; buffer[i] != '\0'; i++)
+	{
+    	if(buffer[i] == ch)
         	count++;
 
 		if(count == match)
-        	return *start;
+        	return i;
 	}
 
 	return -1;

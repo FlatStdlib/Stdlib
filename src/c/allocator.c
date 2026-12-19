@@ -215,7 +215,7 @@ public fn pfree(any ptr, int clean)
 
 #if !defined(_WIN32) && !defined(_WIN64)
 public fn uninit_mem(void)
-{        
+{
 	__syscall__((long)_HEAP_, _HEAP_PAGE_, 0, 0, 0, 0, _SYS_MUNMAP);
 }
 #endif

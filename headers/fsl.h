@@ -526,7 +526,7 @@ int 	get_args(char* argv[]);
 	public i32 			find_char_at(const string buffer, const char ch, int match);
 	public i32 			__find_char(const string buffer, const char ch, int sz);
 	public i32 			find_last_char_at(const string buffer, const char ch);
-	public i32 			_find_char_at(const string buffer, const char ch, int match, int *start);
+	public i32 			_find_char_at(const string buffer, const char ch, int match, int start);
 	public bool 		trim_char(string buff, int ch);
 	public bool			trim_char_idx(string buff, int pos);
 	public int 			replace_char(string buffer, const char find, const char replace);
