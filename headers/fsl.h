@@ -804,6 +804,7 @@ int 	get_args(char* argv[]);
 		_SEC_ARG_ = aarg;
 
 	public fn 			_enable_sig_handler(handler_t fnc);
+	public fn 			_disable_sig_handler(int sig);
 #endif
 
 #ifdef _FSL_EXPORTS_H

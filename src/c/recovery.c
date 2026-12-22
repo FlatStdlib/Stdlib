@@ -160,4 +160,15 @@ public fn _enable_sig_handler(handler_t fnc) {
 
     ___syscall__(11, (long)&s, 0, 8, -1, -1, _SYS_RT_SIGACTION);
 }
+
+public fn _disable_sig_handler(int sig) {
+    struct __fsl_sigaction s = {
+        .handler = (void *)0,  // SIG_DFL
+        .flags = 0,
+        .restorer = 0,
+        .mask = {0}
+    };
+
+    ___syscall__(11, (long)&s, 0, 8, -1, -1, _SYS_RT_SIGACTION);
+}
 #endif
