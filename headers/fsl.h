@@ -173,11 +173,11 @@ int 	get_args(char* argv[]);
 		@note An iterator for double-pointer array management
 */
 #define foreach_ptr(count, arr, callback, counter, ...) 			   \
-		for(int i = 0; i < count; i++)                                 \
-        {                                                              \
-                void *callback = arr[i]                                \
-                __VA_ARGS__                                            \
-        }
+	for(int i = 0; i < count; i++)                                 \
+    {                                                              \
+        void *callback = arr[i]                                \
+        __VA_ARGS__                                            \
+    }
 
 #ifdef _FSL_INTERNAL_H
 	#define fsl_panic(msg) 	\
