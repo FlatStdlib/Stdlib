@@ -1,42 +1,49 @@
 #include <fsl.h>
 
-/* heap debug, find leaks ignoring start-up command and env vars (at the beginning of heap) */
-int entry()
+__meta__ *CHUNKS[1024];
+int len = 0;
+
+int entry(int argc, string argv[])
 {
-    // some random op........
+    string n = str_dup("niggers");
+    string dck = str_dup("dick");
 
-    /*
-        Currently detecting allocated chunks
-
-        most free'd objs are zero'd so you cannot detect frees here
-    */
-    println("[ALLOCATOR]: Uninitializing");
-
-    int leaks = allocations - freed_allocations;
-    _printf("Leaks: %d\n", (ptr)&leaks);
-    ((string)_HEAP_)[_HEAP_PAGE_ - 1] = '\0';
-    string start = (string)_HEAP_;
-    string last = (((string)_HEAP_) + _HEAP_PAGE_);
-    int found = 0;
-    for(int i = 0; start < last; i++, start++)
+    for(int i = 0; i < _HEAP_PAGE_; i++)
     {
-        if(start[0] == 0x7C)
+        if(((string)_HEAP_)[i] == 0x7C)
         {
-            if(found > 0)
-                println("================");
+            ptr chunk = _HEAP_ + (i + sizeof(int));
+            __meta__ *info = __get_meta__(chunk);
 
-            found = 1;
-            println("Memory block leak found!");
-            __meta__ *info = (__meta__ *)((char *)start - (sizeof(int) + sizeof(size_t)));
-
-            string last = (start + sizeof(int) + (info->length - 1));
-            int sz = __get_size__(start + sizeof(int));
-            char ptr[100];
-            ptr_to_str(info, ptr);
-
-            if(last[0] == '\0')
-                print("Pointer: "), print(ptr), print("Size: "), printi(sz), print(" | Data: "), println(start + sizeof(int));
+            if(info->id != 0x7C) continue;
+            CHUNKS[len++] = info;
         }
     }
+
+    if(len > argc + 1)
+    {
+        println("\x1b[31m[ + ]\x1b[39m You have leaks!\nChunks Allocated:");
+        for(int i = 0; i < len; i++)
+        {
+            ptr chk = ((char *)CHUNKS[i]) + sizeof(__meta__);
+
+            int sz = __get_size__(chk);
+            int f = !sz ? CHUNKS[i]->length : sz;
+
+            string n = i < argc + 1 ? "DEFAULT" : "LEAK";
+            _printf("[ %d:%s ]: Chunk Size: %d | ASCII: %s | Bytes: ", &i, n, &f, chk);
+            
+            char byte[3];
+            for(int i = 0; i < f; i++)
+            {
+                byte_to_hex(((u8 *)chk)[i], byte);
+                print(byte), print(i == f - 1 ? " " : ", ");
+            }
+
+            println(NULL);
+        }
+    }
+
+    memzero(_HEAP_, _HEAP_PAGE_);
     return 0;
 }
