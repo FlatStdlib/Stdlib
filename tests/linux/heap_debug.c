@@ -5,9 +5,11 @@ int len = 0;
 
 int entry(int argc, string argv[])
 {
+    toggle_debug_mode();
     string n = str_dup("niggers");
     string dck = str_dup("dick");
 
+    toggle_debug_mode();
     for(int i = 0; i < _HEAP_PAGE_; i++)
     {
         if(((string)_HEAP_)[i] == 0x7C)
@@ -26,18 +28,21 @@ int entry(int argc, string argv[])
         for(int i = 0; i < len; i++)
         {
             ptr chk = ((char *)CHUNKS[i]) + sizeof(__meta__);
-
-            int sz = __get_size__(chk);
-            int f = !sz ? CHUNKS[i]->length : sz;
-
             string n = i < argc + 1 ? "DEFAULT" : "LEAK";
-            _printf("[ %d:%s ]: Chunk Size: %d | ASCII: %s | Bytes: ", &i, n, &f, chk);
             
+            char ptr[150];
+            ptr_to_str(CHUNKS[i], ptr);
+
+            int sz = CHUNKS[i]->size > 0 && CHUNKS[i]->length > 0 ? 
+                CHUNKS[i]->size * CHUNKS[i]->length :
+                CHUNKS[i]->size ? CHUNKS[i]->size : CHUNKS[i]->length;
+
+            _printf("\x1b[32m[ %d:%s ]:\x1b[39m\nChunk Meta: %s\nChunk Block: %p\nS/L: %d/%d -> %d\nASCII: %s\nBytes: ", &i, n, ptr, chk, &CHUNKS[i]->size, &CHUNKS[i]->length, &sz, chk);
             char byte[3];
-            for(int i = 0; i < f; i++)
+            for(int i = 0; i < sz; i++)
             {
                 byte_to_hex(((u8 *)chk)[i], byte);
-                print(byte), print(i == f - 1 ? " " : ", ");
+                print(byte), print(i == sz - 1 ? " " : ", ");
             }
 
             println(NULL);
