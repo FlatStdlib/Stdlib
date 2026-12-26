@@ -9,6 +9,7 @@ int entry(int argc, string argv[])
     string n = str_dup("niggers");
     string dck = str_dup("dick");
 
+    pfree(dck, 1);
     toggle_debug_mode();
     for(int i = 0; i < _HEAP_PAGE_; i++)
     {
