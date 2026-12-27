@@ -66,6 +66,13 @@ __attribute__((optimize("omit-frame-pointer"))) public fn init_mem(void) {
         print("[ALLOCATOR]: Heap initialized!\n");
 }
 
+public fn grow_heap()
+{
+    int old = _HEAP_PAGE_;
+    _HEAP_PAGE_ += 4096;
+    __syscall__(_HEAP_, old, _HEAP_PAGE_, 0x1, 0, 0, _SYS_MREMAP);
+}
+
 private int find_space(int space)
 {
     for (int i = 0; i <= _HEAP_PAGE_ - space; i++) {
