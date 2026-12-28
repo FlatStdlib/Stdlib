@@ -35,6 +35,9 @@ extern int __FSL_DEBUG__;
 			_sprintf(_OUTPUT_, format, (void *[]){__VA_ARGS__, 0}); \
 			print(_OUTPUT_);
 
+	#define print_em(...) \
+		print_args((string []){__VA_ARGS__, 0});
+
 	#define nullptr_t ((void *)0)
 	#define emptyptr_t ((void *)-1)
 	
