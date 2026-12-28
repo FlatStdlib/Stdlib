@@ -29,6 +29,7 @@ public fn set_heap_debug(void)
 __attribute__((optimize("omit-frame-pointer"))) public fn init_mem(void) {
     long ret;
     #ifdef __i386__
+        #warning "[COMP-DEBUG] Compiling for x86"
 		register long syscall asm(__EAX__) = _SYS_MMAP_PGOFF;
 		register long arg1 asm(__EBX__) = 0;
 		register long arg2 asm(__ECX__) = _HEAP_PAGE_;
@@ -40,12 +41,13 @@ __attribute__((optimize("omit-frame-pointer"))) public fn init_mem(void) {
         register long check asm(__EAX__);
         ret = check;
     #elif defined(__x86_64__)
-        #warning "Compiling for x86_64"
+        #warning "[COMP-DEBUG] Compiling for x86_64"
         ret = __sys_mmap(0, _HEAP_PAGE_, 0x1|0x2, 0x2|0x20, -1, 0);
     #elif defined(__arm__)
-        #warning "Compiling for arm"
+        #warning "[COMP-DEBUG] Compiling for arm"
         ret = __sys_mmap(0, _HEAP_PAGE_, 0x1|0x2, 0x2|0x20, -1, 0);
     #elif defined(_MIPS_SIM)
+        #warning "[COMP-DEBUG] Compiling for mips"
         ret = __sys_mmap(0, _HEAP_PAGE_, 0x1|0x2, 0x2|0x20, -1, 0);
     #endif
     
