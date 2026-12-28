@@ -35,8 +35,10 @@ int entry()
     string v = allocate(0, _HEAP_PAGE_ / 2);
     if(!v) {
         println("fk 2");
-        _grow_heap(0);
+        // _grow_heap(0);
+        grow_heap();
         v = allocate(0, _HEAP_PAGE_ / 2);
+        printi(_HEAP_PAGE_), println(NULL);
     }
 
     mem_cpy(v, "dick", 4);

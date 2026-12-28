@@ -25,7 +25,10 @@ fn test_fake_realloc()
 	//pfree(n);
 }
 
-int entry() {
+int entry()
+{
+	int used = __get_total_mem_used__();
+	printi(used), print("/"), printi(_HEAP_PAGE_), println(NULL);
     /* int array */
     iArr n = allocate(0, 11);
     for(int i = 0; i < 10; i++)

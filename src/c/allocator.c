@@ -70,7 +70,9 @@ public fn grow_heap()
 {
     int old = _HEAP_PAGE_;
     _HEAP_PAGE_ += 4096;
-    __syscall__(_HEAP_, old, _HEAP_PAGE_, 0x1, 0, 0, _SYS_MREMAP);
+    int ret = __syscall__(_HEAP_, old, _HEAP_PAGE_, 0x1, 0, 0, _SYS_MREMAP);
+    if(ret <= 0)
+        fsl_panic("Unable to grow heap!");
 }
 
 private int find_space(int space)
