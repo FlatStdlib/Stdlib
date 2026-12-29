@@ -435,6 +435,7 @@ int 	get_args(char* argv[]);
 	public fn        	init_mem(void);
 	public fn        	uninit_mem(void);
 	public int         	__get_total_mem_used__(void);
+	public fn 			grow_heap(int next_size);
 	private int			find_space(int space);
 	public ptr         	allocate(int sz, int len);
 	public ptr  		reallocate(any p, int sz);

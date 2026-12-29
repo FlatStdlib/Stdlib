@@ -113,18 +113,12 @@ public any allocate(int sz, int len) {
     int space_left = _HEAP_PAGE_ - used_mem;
     int mem_needed = (sz ? sz * len : len) + HEAP_META_SZ;
 
-    if (space_left < mem_needed) {
-        if(__FSL_DEBUG__) println("Attemping to grow heap!");
-        grow_heap(mem_needed > 4096 ? _HEAP_PAGE_ + mem_needed : -1);
-        return allocate(sz, len);
-    }
+    if (space_left < mem_needed)
+        return NULL;
 
     int spot = find_space(mem_needed);
-    if (spot == -1) {
-        if(__FSL_DEBUG__) println("Attemping to grow heap!");
-        grow_heap(mem_needed > 4096 ? _HEAP_PAGE_ + mem_needed : -1);
-        return allocate(sz, len);
-    }
+    if (spot == -1) 
+        fsl_panic("Unable to find space!\n");
 
     any ptr = (char *)_HEAP_ + spot;
     __meta__ c;
