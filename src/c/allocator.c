@@ -10,6 +10,16 @@ const int HEAP_META_SZ 	= sizeof(__meta__);
 int allocations = 0;
 int freed_allocations = 0;
 
+typedef struct
+{
+    u64 used;
+    u64 size;
+    heap_t block;
+} mmap_t;
+
+mmap_t MMAPS[10];
+int MMAPC = 0;
+
 #if defined(_WIN32) ||  defined(_WIN64)
 char _TEST_HEAP_[8192];
 #endif
@@ -68,13 +78,17 @@ __attribute__((optimize("omit-frame-pointer"))) public fn init_mem(void) {
         print("[ALLOCATOR]: Heap initialized!\n");
 }
 
-public fn grow_heap()
+public fn grow_heap(int next_size)
 {
-    int old = _HEAP_PAGE_;
-    _HEAP_PAGE_ += 4096;
-    int ret = __syscall__((long)_HEAP_, old, _HEAP_PAGE_, 0x1, 0, 0, _SYS_MREMAP);
-    if(ret <= 0)
-        fsl_panic("Unable to grow heap!");
+    if(MMAPC == 10) fsl_panic("Cannot grow anymore!");
+    MMAPS[MMAPC++] = (mmap_t){
+        used_mem, _HEAP_PAGE_, _HEAP_
+    };
+
+    _HEAP_ = NULL;
+    _HEAP_PAGE_ = next_size == -1 ? _HEAP_PAGE_ + 4096 : next_size;
+
+    init_mem();
 }
 
 private int find_space(int space)
@@ -99,12 +113,18 @@ public any allocate(int sz, int len) {
     int space_left = _HEAP_PAGE_ - used_mem;
     int mem_needed = (sz ? sz * len : len) + HEAP_META_SZ;
 
-    if (space_left < mem_needed)
-        return NULL;
+    if (space_left < mem_needed) {
+        if(__FSL_DEBUG__) println("Attemping to grow heap!");
+        grow_heap(mem_needed > 4096 ? _HEAP_PAGE_ + mem_needed : -1);
+        return allocate(sz, len);
+    }
 
     int spot = find_space(mem_needed);
-    if (spot == -1)
-        fsl_panic("Unable to find space!\n");
+    if (spot == -1) {
+        if(__FSL_DEBUG__) println("Attemping to grow heap!");
+        grow_heap(mem_needed > 4096 ? _HEAP_PAGE_ + mem_needed : -1);
+        return allocate(sz, len);
+    }
 
     any ptr = (char *)_HEAP_ + spot;
     __meta__ c;
