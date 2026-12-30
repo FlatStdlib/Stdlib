@@ -463,6 +463,8 @@ int 	get_args(char* argv[]);
 	[ src/stdlib/char.c ]
 */
 #ifdef _FSL_CHAR_H
+	#define NL_CH '\n'
+	#define _NL_ "\n"
 	public i32 			is_ascii(const char c);
 	public i32 			is_lowercase(char c);
 	public i32 			is_uppercase(char c);
