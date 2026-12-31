@@ -94,7 +94,7 @@ int entry()
 
 /* Adding this to a function would be like adding '...' */
 #define _VARIADIC_ARG_ \
-    _VARIADIC_TYPE_ _VARIADIC_ARGS_
+    _VARIADIC_TYPE_ _VARIADIC_ARGS_\
 
 void _test(_VARIADIC_ARG_) {
     string v = _get_next_variadic((ptr)_VARIADIC_ARGS_, 1);
