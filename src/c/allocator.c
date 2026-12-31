@@ -86,9 +86,10 @@ public fn grow_heap(int next_size)
     };
 
     _HEAP_ = NULL;
-    _HEAP_PAGE_ = next_size == -1 ? _HEAP_PAGE_ + 4096 : next_size;
+    _HEAP_PAGE_ = next_size == -1 || next_size < _HEAP_PAGE_ ? _HEAP_PAGE_ + 4096 : next_size;
 
     init_mem();
+    _printf("[HEAP_GROWN]: %p | Size: %d\n", _HEAP_, &_HEAP_PAGE_);
 }
 
 private int find_space(int space)
