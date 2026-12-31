@@ -241,12 +241,14 @@ public fn pfree(any ptr, int clean)
 #if !defined(_WIN32) && !defined(_WIN64)
 public fn uninit_mem(void)
 {
-	__syscall__((long)_HEAP_, _HEAP_PAGE_, 0, 0, 0, 0, _SYS_MUNMAP);
-
     if(MMAPC > 0)
     {
         for(int i = 0; i < MMAPC; i++)
 	        __syscall__((long)MMAPS[i].block, MMAPS[i].size, 0, 0, 0, 0, _SYS_MUNMAP);
+
+        return;
     }
+
+	__syscall__((long)_HEAP_, _HEAP_PAGE_, 0, 0, 0, 0, _SYS_MUNMAP);
 }
 #endif
